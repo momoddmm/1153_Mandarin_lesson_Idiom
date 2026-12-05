@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>國小三年級第八課｜生活情境猜成語大挑戰</title>
+    <title>國小三年級｜生活情境猜成語大挑戰</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
@@ -139,19 +139,6 @@
     <!-- ==================== 頂部常駐小組計分板與控制列 ==================== -->
     <header class="w-full px-6 pt-3 pb-2 flex items-center justify-between z-30 shrink-0">
         <!-- 左側：紅隊計分牌 -->
-        <div id="red-score-card" class="flex items-center gap-3 bg-rose-100/95 border-4 border-rose-400 rounded-full px-5 py-2 shadow-lg">
-            <!-- 紅隊小旗幟 SVG -->
-            <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none">
-                <rect x="12" y="10" width="6" height="46" rx="3" fill="#9f1239"/>
-                <path d="M18 12C28 10 38 18 52 14V34C38 38 28 30 18 32V12Z" fill="#f43f5e" stroke="#9f1239" stroke-width="3" stroke-linejoin="round"/>
-                <circle cx="15" cy="9" r="4" fill="#fbbf24"/>
-            </svg>
-            <span class="text-[38px] font-black text-rose-800 leading-none">紅隊</span>
-            <button onclick="changeScore('red', -1)" aria-label="紅隊減一分" class="w-12 h-12 rounded-full bg-white text-rose-600 border-2 border-rose-300 text-[38px] font-black flex items-center justify-center leading-none btn-3d">−</button>
-            <span id="score-red" class="bg-white text-rose-600 border-2 border-rose-300 rounded-2xl px-4 py-1 text-[42px] font-black leading-none min-w-[76px] text-center shadow-inner">0</span>
-            <button onclick="changeScore('red', 1)" aria-label="紅隊加一分" class="w-12 h-12 rounded-full bg-rose-500 text-white border-2 border-rose-700 text-[38px] font-black flex items-center justify-center leading-none btn-3d">+</button>
-        </div>
-
         <!-- 中央：題數進度指示 與 直接小組PK / 返回簡報快捷按鈕 -->
         <div class="flex items-center gap-3">
             <!-- 簡報模式進度顯示 -->
@@ -931,231 +918,23 @@
         }
 
         /* ==========================================================================
-           2. 第八課成語題庫與純手工精緻 SVG 插畫資料 (共 5 題 × 3 張專屬插畫)
+           6. 鍵盤快捷鍵支援 (左右方向鍵與空白鍵翻頁)
            ========================================================================== */
-        const IDIOMS_DATA = [
-            {
-                idiom: "物以類聚",
-                themeClass: "theme-2",
-                borderColor: "#34d399", // emerald-400
-                textColor: "#059669",   // emerald-600
-                story: "下課時間，喜歡畫畫的同學都會自動圍在一起畫漫畫，愛打籃球的同學也都聚在球場上，真是太有趣了！",
-                pkHint: "愛畫畫的同學聚在一起，愛打球的也聚在一起。",
-                svgs: [
-                    // (1) 可愛調色盤與畫筆
-                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
-                        <path d="M58 20C32 20 14 38 14 62C14 84 32 100 54 100C62 100 66 95 66 89C66 85 63 82 63 78C63 73 67 70 73 70H82C96 70 106 60 106 48C106 31 85 20 58 20Z" fill="#fef3c7" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
-                        <circle cx="38" cy="46" r="7" fill="#f43f5e"/>
-                        <circle cx="60" cy="36" r="7" fill="#facc15"/>
-                        <circle cx="82" cy="44" r="7" fill="#38bdf8"/>
-                        <circle cx="34" cy="68" r="7" fill="#4ade80"/>
-                        <circle cx="48" cy="84" r="5" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
-                        <path d="M74 96L98 62" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
-                        <path d="M96 64C100 54 108 50 112 54C114 58 108 66 100 68L96 64Z" fill="#ec4899" stroke="#9d174d" stroke-width="3"/>
-                    </svg>`,
-                    // (2) 橘色籃球
-                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
-                        <circle cx="60" cy="60" r="42" fill="#fb923c" stroke="#c2410c" stroke-width="4.5"/>
-                        <path d="M18 60H102M60 18V102" stroke="#7c2d12" stroke-width="4"/>
-                        <path d="M30 30C44 44 44 76 30 90" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M90 30C76 44 76 76 90 90" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="46" cy="42" r="5" fill="#fed7aa" opacity="0.75"/>
-                    </svg>`,
-                    // (3) 三個手拉手開心微笑的小朋友頭像
-                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
-                        <!-- 左小朋友 -->
-                        <circle cx="28" cy="62" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5"/>
-                        <path d="M10 60C10 48 18 42 28 42C38 42 46 48 46 60C38 52 18 52 10 60Z" fill="#334155"/>
-                        <circle cx="23" cy="62" r="2.5" fill="#1e293b"/>
-                        <circle cx="33" cy="62" r="2.5" fill="#1e293b"/>
-                        <path d="M24 68C26 71 30 71 32 68" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
-                        <!-- 右小朋友 -->
-                        <circle cx="92" cy="62" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5"/>
-                        <path d="M74 60C74 48 82 42 92 42C102 42 110 48 110 60C102 52 82 52 74 60Z" fill="#78350f"/>
-                        <circle cx="87" cy="62" r="2.5" fill="#1e293b"/>
-                        <circle cx="97" cy="62" r="2.5" fill="#1e293b"/>
-                        <path d="M88 68C90 71 94 71 96 68" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
-                        <!-- 中間小朋友 -->
-                        <circle cx="60" cy="48" r="21" fill="#fde68a" stroke="#92400e" stroke-width="3.5"/>
-                        <path d="M39 46C39 32 48 25 60 25C72 25 81 32 81 46C72 37 48 37 39 46Z" fill="#b45309"/>
-                        <circle cx="54" cy="48" r="2.8" fill="#1e293b"/>
-                        <circle cx="66" cy="48" r="2.8" fill="#1e293b"/>
-                        <path d="M55 55C58 59 62 59 65 55" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
-                        <!-- 底部連結笑臉弧線 -->
-                        <path d="M24 88C40 100 80 100 96 88" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-                    </svg>`
-                ]
-            },
-            {
-                idiom: "守口如瓶",
-                themeClass: "theme-3",
-                borderColor: "#fb7185", // rose-400
-                textColor: "#e11d48",   // rose-600
-                story: "小美答應好朋友絕對不把生日驚喜說出去，不管別人怎麼追問，她都把嘴巴閉得緊緊的，一個字也不漏出來！",
-                pkHint: "答應朋友保守祕密，嘴巴閉緊緊一個字也不說。",
-                svgs: [
-                    // (1) 貼上叉叉膠帶閉緊嘴巴的可愛小臉
-                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
-                        <circle cx="60" cy="60" r="40" fill="#fde047" stroke="#ca8a04" stroke-width="4.5"/>
-                        <circle cx="44" cy="46" r="4.5" fill="#1e293b"/>
-                        <circle cx="76" cy="46" r="4.5" fill="#1e293b"/>
-                        <circle cx="34" cy="58" r="5" fill="#fb7185" opacity="0.65"/>
-                        <circle cx="86" cy="58" r="5" fill="#fb7185" opacity="0.65"/>
-                        <!-- 叉叉膠帶 -->
-                        <rect x="42" y="68" width="36" height="11" rx="4" transform="rotate(-22 60 73)" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
-                        <rect x="42" y="68" width="36" height="11" rx="4" transform="rotate(22 60 73)" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
-                    </svg>`,
-                    // (2) 插著軟木塞密封的玻璃瓶
-                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
-                        <!-- 軟木塞 -->
-                        <path d="M48 16H72L69 32H51L48 16Z" fill="#d97706" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/>
-                        <!-- 瓶身 -->
-                        <path d="M48 32H72V44L88 60V96C88 102 83 106 77 106H43C37 106 32 102 32 96V60L48 44V32Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="4.5" stroke-linejoin="round"/>
-                        <rect x="44" y="29" width="32" height="7" rx="3.5" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
-                        <!-- 瓶內小星星祕密 -->
-                        <path d="M60 66L63.5 74L72 75L65.5 81L67 89.5L60 85.5L53 89.5L54.5 81L48 75L56.5 74L60 66Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>
-                    </svg>`,
-                    // (3) 金色小鎖頭
-                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
-                        <path d="M40 52V38C40 26 49 18 60 18C71 18 80 26 80 38V52" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
-                        <rect x="28" y="50" width="64" height="52" rx="14" fill="#facc15" stroke="#b45309" stroke-width="4.5"/>
-                        <circle cx="60" cy="71" r="7" fill="#78350f"/>
-                        <path d="M60 75V88" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
-                    </svg>`
-                ]
-            },
-            {
-                idiom: "寄人籬下",
-                themeClass: "theme-4",
-                borderColor: "#c084fc", // purple-400
-                textColor: "#7e22ce",   // purple-700
-                story: "小麻雀還不會自己築巢，只好暫時借住在喜鵲家的屋簷下，凡事都要看別人的臉色，心裡覺得好不自在。",
-                pkHint: "自己還無法獨立，只好借住在別人家裡生活。",
-                svgs: [
-                    // (1) 木頭小籬笆與屋簷
-                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
-                        <rect x="16" y="54" width="88" height="10" rx="4" fill="#d97706" stroke="#78350f" stroke-width="3"/>
-                        <rect x="16" y="78" width="88" height="10" rx="4" fill="#d97706" stroke="#78350f" stroke-width="3"/>
-                        <path d="M24 34L32 24L40 34V102H24V34Z" fill="#fbbf24" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
-                        <path d="M52 34L60 24L68 34V102H52V34Z" fill="#fbbf24" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
-                        <path d="M80 34L88 24L96 34V102H80V34Z" fill="#fbbf24" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
-                    </svg>`,
-                    // (2) 一隻背著小包袱的可愛小麻雀
-                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
-                        <!-- 身體與頭 -->
-                        <ellipse cx="56" cy="68" rx="28" ry="22" fill="#d97706" stroke="#78350f" stroke-width="4"/>
-                        <circle cx="42" cy="48" r="18" fill="#b45309" stroke="#78350f" stroke-width="4"/>
-                        <!-- 嘴巴與眼睛 -->
-                        <path d="M24 48L14 52L24 56Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
-                        <circle cx="36" cy="45" r="3" fill="#ffffff"/>
-                        <circle cx="35" cy="45" r="1.5" fill="#0f172a"/>
-                        <!-- 小包袱與木棍 -->
-                        <path d="M44 64L96 42" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
-                        <circle cx="88" cy="56" r="13" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5"/>
-                        <!-- 小腳丫 -->
-                        <path d="M48 90V102M64 90V102" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
-                    </svg>`,
-                    // (3) 一間溫馨但屬於別人的大房子
-                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
-                        <rect x="26" y="54" width="68" height="48" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
-                        <path d="M16 58L60 20L104 58H16Z" fill="#f43f5e" stroke="#9f1239" stroke-width="4" stroke-linejoin="round"/>
-                        <rect x="50" y="72" width="20" height="30" rx="4" fill="#fb923c" stroke="#9a3412" stroke-width="3.5"/>
-                        <rect x="34" y="64" width="12" height="12" rx="2" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>
-                        <rect x="74" y="64" width="12" height="12" rx="2" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>
-                    </svg>`
-                ]
-            },
-            {
-                idiom: "志同道合",
-                themeClass: "theme-1",
-                borderColor: "#facc15", // yellow-400
-                textColor: "#d97706",   // amber-600
-                story: "阿明和小華都夢想長大後要當保護森林的巡山員，兩人想法一模一樣，每天一起觀察植物、互相加油打氣！",
-                pkHint: "兩個人夢想與興趣一模一樣，一起朝目標前進。",
-                svgs: [
-                    // (1) 兩顆連在一起發光的愛心
-                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
-                        <path d="M44 46C38 36 22 38 22 54C22 68 44 84 44 84C44 84 66 68 66 54C66 38 50 36 44 46Z" fill="#fb7185" stroke="#be123c" stroke-width="4" stroke-linejoin="round"/>
-                        <path d="M76 52C70 42 54 44 54 60C54 74 76 90 76 90C76 90 98 74 98 60C98 44 82 42 76 52Z" fill="#facc15" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
-                        <path d="M60 18L63 26L71 29L63 32L60 40L57 32L49 29L57 26L60 18Z" fill="#38bdf8"/>
-                    </svg>`,
-                    // (2) 綠色小樹苗與放大鏡
-                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
-                        <!-- 小樹苗 -->
-                        <path d="M42 98V62" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M42 72C26 72 18 60 20 50C32 50 42 58 42 72Z" fill="#4ade80" stroke="#15803d" stroke-width="3.5"/>
-                        <path d="M42 64C58 64 66 52 64 42C52 42 42 50 42 64Z" fill="#86efac" stroke="#15803d" stroke-width="3.5"/>
-                        <path d="M24 98H60" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                        <!-- 放大鏡 -->
-                        <circle cx="76" cy="46" r="20" fill="#e0f2fe" fill-opacity="0.7" stroke="#0284c7" stroke-width="5"/>
-                        <path d="M90 60L106 78" stroke="#0369a1" stroke-width="7" stroke-linecap="round"/>
-                    </svg>`,
-                    // (3) 兩隻一起擊掌的小手與閃亮光芒
-                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
-                        <path d="M36 96L26 60C24 54 32 51 35 57L42 72L44 42C44 36 52 36 52 42V72L56 46C57 40 64 42 63 48L58 96H36Z" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5" stroke-linejoin="round"/>
-                        <path d="M84 96L94 60C96 54 88 51 85 57L78 72L76 42C76 36 68 36 68 42V72L64 46C63 40 56 42 57 48L62 96H84Z" fill="#fde68a" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
-                        <path d="M60 14V26M42 22L48 30M78 22L72 30" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
-                    </svg>`
-                ]
-            },
-            {
-                idiom: "金蟬脫殼",
-                themeClass: "theme-0",
-                borderColor: "#38bdf8", // sky-400
-                textColor: "#0284c7",   // sky-600
-                story: "小偵探在玩捉迷藏時，把外套掛在樹枝上當作假人，自己卻悄悄躲進草叢裡，成功騙過大家溜走了！",
-                pkHint: "留下外套當作掩護，自己悄悄溜走順利脫身。",
-                svgs: [
-                    // (1) 樹枝上空空的透明金黃蟬殼
-                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
-                        <!-- 樹枝 -->
-                        <path d="M16 92C44 86 76 74 104 54" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>
-                        <!-- 金黃色蟬殼 -->
-                        <ellipse cx="60" cy="54" rx="18" ry="28" transform="rotate(-20 60 54)" fill="#fef08a" stroke="#ca8a04" stroke-width="4" stroke-dasharray="6 4"/>
-                        <circle cx="50" cy="30" r="11" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/>
-                        <path d="M42 48L30 56M46 62L34 72M70 42L82 46M74 56L86 62" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round"/>
-                    </svg>`,
-                    // (2) 掛在衣架上的可愛小外套
-                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
-                        <!-- 衣架 -->
-                        <path d="M60 16C64 16 66 20 63 23L60 26L34 40H86L60 26" stroke="#64748b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- 外套 -->
-                        <path d="M36 40L18 66L30 74L40 58V98H80V58L90 74L102 66L84 40H36Z" fill="#38bdf8" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/>
-                        <path d="M60 40V98" stroke="#0369a1" stroke-width="3.5"/>
-                        <circle cx="53" cy="56" r="3" fill="#fde047"/>
-                        <circle cx="53" cy="72" r="3" fill="#fde047"/>
-                    </svg>`,
-                    // (3) 從草叢後方探頭偷笑的偵探小臉
-                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
-                        <!-- 偵探小臉 -->
-                        <circle cx="60" cy="54" r="28" fill="#fed7aa" stroke="#9a3412" stroke-width="4"/>
-                        <!-- 偵探帽 -->
-                        <path d="M26 42H94" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
-                        <path d="M36 42C36 26 84 26 84 42H36Z" fill="#b45309" stroke="#78350f" stroke-width="3.5"/>
-                        <circle cx="50" cy="54" r="3.5" fill="#1e293b"/>
-                        <circle cx="70" cy="54" r="3.5" fill="#1e293b"/>
-                        <path d="M53 63C57 67 63 67 67 63" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
-                        <!-- 前方綠色草叢 -->
-                        <path d="M16 96C16 78 32 72 44 82C50 70 70 70 76 82C88 72 104 78 104 96H16Z" fill="#4ade80" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
-                    </svg>`
-                ]
+        document.addEventListener('keydown', (e) => {
+            if (currentMode !== 'slides') return;
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
             }
-        ];
+        });
 
-        /* ==========================================================================
-           3. 狀態管理：簡報投影片與紅藍小組分數
-           ========================================================================== */
-// ... existing code ... -->
-            // 避免連續兩次抽到同一題
-            let candidates = IDIOMS_DATA.filter(item => item.idiom !== pkCurrentQuestion[team]?.idiom);
-            if (candidates.length === 0) candidates = IDIOMS_DATA;
-            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-            pkCurrentQuestion[team] = chosen;
-
-            // 顯示精簡版情境題目 (確保字體 >= 38px 不溢出)
-            document.getElementById(`pk-question-${team}`).textContent = chosen.pkHint;
-
-            // 準備 4 個選項 (1 正確 + 3 干擾)
-            let options = [chosen.idiom];
-            const allIdioms = IDIOMS_DATA.map(d => d.idiom);
-// ... existing code ... -->
+        // 啟動初始化
+        window.onload = () => {
+            renderSlide();
+        };
+    </script>
+</body>
+</html>
