@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>國小三年級第八課｜生活情境猜成語大挑戰</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.6s ease;
+        }
+
+        /* 馬卡龍漸層背景主題 (每題不同色系) */
+        .theme-0 { background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 50%, #dbeafe 100%); } /* 粉藍天際 */
+        .theme-1 { background: linear-gradient(135deg, #fef08a 0%, #fef9c3 50%, #dcfce7 100%); } /* 鵝黃暖陽 */
+        .theme-2 { background: linear-gradient(135deg, #bbf7d0 0%, #d1fae5 50%, #ccfbf1 100%); } /* 薄荷青草 */
+        .theme-3 { background: linear-gradient(135deg, #fed7aa 0%, #ffedd5 50%, #fce7f3 100%); } /* 蜜桃粉彩 */
+        .theme-4 { background: linear-gradient(135deg, #e9d5ff 0%, #f3e8ff 50%, #fae8ff 100%); } /* 薰衣草紫 */
+
+        /* 白色圓角卡片與彩色虛線內框 */
+        .story-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 36px;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.10), 0 6px 12px rgba(0, 0, 0, 0.06);
+            position: relative;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .story-card-dashed {
+            border-radius: 26px;
+            border-width: 5px;
+            border-style: dashed;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.45s ease;
+        }
+
+        /* 可愛立體白邊成語標題字特效 */
+        .idiom-title-3d {
+            font-size: clamp(86px, 7.5vw, 112px);
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            line-height: 1.15;
+            -webkit-text-stroke: 12px #ffffff;
+            paint-order: stroke fill;
+            text-shadow:
+                0 6px 0 #ffffff,
+                0 12px 18px rgba(0, 0, 0, 0.18);
+            animation: popInBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* 動畫特效 */
+        @keyframes popInBounce {
+            0% { transform: scale(0.3) translateY(30px); opacity: 0; }
+            70% { transform: scale(1.08) translateY(-4px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .svg-float-1 { animation: floatSlow 3.2s ease-in-out infinite; }
+        .svg-float-2 { animation: floatSlow 3.6s ease-in-out 0.4s infinite; }
+        .svg-float-3 { animation: floatSlow 3.4s ease-in-out 0.8s infinite; }
+
+        @keyframes scorePop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .score-bounce {
+            animation: scorePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes flashRed {
+            0% { background-color: #ef4444 !important; border-color: #b91c1c !important; color: #ffffff !important; }
+            100% { }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .flash-error {
+            animation: flashRed 0.45s ease-out, shake 0.4s ease-out;
+        }
+
+        @keyframes flashGreen {
+            0% { background-color: #22c55e !important; border-color: #15803d !important; color: #ffffff !important; transform: scale(1.05); }
+            100% { }
+        }
+        .flash-success {
+            animation: flashGreen 0.45s ease-out;
+            pointer-events: none;
+        }
+
+        /* 3D 圓潤按鈕手感 */
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-3d:hover:not(:disabled) {
+            filter: brightness(1.04);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-3d:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: translateY(3px);
+        }
+    </style>
+</head>
+<body class="theme-0 flex flex-col justify-between">
+
+    <!-- ==================== 頂部常駐小組計分板與控制列 ==================== -->
+    <header class="w-full px-6 pt-3 pb-2 flex items-center justify-between z-30 shrink-0">
+        <!-- 左側：紅隊計分牌 -->
+        <div id="red-score-card" class="flex items-center gap-3 bg-rose-100/95 border-4 border-rose-400 rounded-full px-5 py-2 shadow-lg">
+            <!-- 紅隊小旗幟 SVG -->
+            <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none">
+                <rect x="12" y="10" width="6" height="46" rx="3" fill="#9f1239"/>
+                <path d="M18 12C28 10 38 18 52 14V34C38 38 28 30 18 32V12Z" fill="#f43f5e" stroke="#9f1239" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="15" cy="9" r="4" fill="#fbbf24"/>
+            </svg>
+            <span class="text-[38px] font-black text-rose-800 leading-none">紅隊</span>
+            <button onclick="changeScore('red', -1)" aria-label="紅隊減一分" class="w-12 h-12 rounded-full bg-white text-rose-600 border-2 border-rose-300 text-[38px] font-black flex items-center justify-center leading-none btn-3d">−</button>
+            <span id="score-red" class="bg-white text-rose-600 border-2 border-rose-300 rounded-2xl px-4 py-1 text-[42px] font-black leading-none min-w-[76px] text-center shadow-inner">0</span>
+            <button onclick="changeScore('red', 1)" aria-label="紅隊加一分" class="w-12 h-12 rounded-full bg-rose-500 text-white border-2 border-rose-700 text-[38px] font-black flex items-center justify-center leading-none btn-3d">+</button>
+        </div>
+
+        <!-- 中央：題數進度指示 與 直接小組PK / 返回簡報快捷按鈕 -->
+        <div class="flex items-center gap-3">
+            <!-- 簡報模式進度顯示 -->
+            <div id="slide-indicator" class="bg-white/95 border-4 border-sky-300 rounded-full px-6 py-2 shadow-md flex items-center gap-3">
+                <span id="progress-text" class="text-[38px] font-black text-slate-700 leading-none">第 1 / 5 題</span>
+            </div>
+
+            <!-- 簡報模式常駐快捷鍵：直接跳轉小組 PK 賽 -->
+            <button id="direct-pk-btn" onclick="startPKMode()" class="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 border-4 border-indigo-800 text-white rounded-full px-6 py-2 shadow-md flex items-center gap-2 text-[38px] font-black leading-none btn-3d">
+                <!-- 可愛閃電對戰 SVG 圖示 -->
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none">
+                    <path d="M36 6L12 36H32L28 58L52 28H32L36 6Z" fill="#fde047" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+                </svg>
+                <span>直接小組PK</span>
+            </button>
+
+            <!-- PK 模式返回簡報按鈕 (預設隱藏) -->
+            <button id="back-to-slides-btn" onclick="switchToSlidesMode()" class="hidden bg-amber-300 hover:bg-amber-400 border-4 border-amber-600 text-slate-900 rounded-full px-6 py-2 shadow-md flex items-center gap-2 text-[38px] font-black leading-none btn-3d">
+                <!-- 返回箭頭 SVG 圖示 -->
+                <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none">
+                    <path d="M22 10L8 24L22 38M10 24H40" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>回簡報</span>
+            </button>
+
+            <!-- 音效開關按鈕 (純 SVG，文字 >= 38px) -->
+            <button id="sound-toggle-btn" onclick="toggleSound()" class="bg-white/95 border-4 border-slate-300 rounded-full px-5 py-2 shadow-md flex items-center gap-2 text-[38px] font-black text-slate-700 leading-none btn-3d">
+                <svg id="icon-sound-on" class="w-10 h-10 text-emerald-600" viewBox="0 0 64 64" fill="none">
+                    <path d="M12 24H22L36 12V52L22 40H12C9.8 40 8 38.2 8 36V28C8 25.8 9.8 24 12 24Z" fill="#10b981" stroke="#065f46" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M44 22C47.5 25.5 47.5 38.5 44 42" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M51 15C57.5 22 57.5 42 51 49" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <svg id="icon-sound-off" class="w-10 h-10 text-slate-400 hidden" viewBox="0 0 64 64" fill="none">
+                    <path d="M12 24H22L36 12V52L22 40H12C9.8 40 8 38.2 8 36V28C8 25.8 9.8 24 12 24Z" fill="#94a3b8" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M44 24L56 40M56 24L44 40" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span id="sound-label">音效開</span>
+            </button>
+        </div>
+
+        <!-- 右側：藍隊計分牌 -->
+        <div id="blue-score-card" class="flex items-center gap-3 bg-sky-100/95 border-4 border-sky-400 rounded-full px-5 py-2 shadow-lg">
+            <button onclick="changeScore('blue', -1)" aria-label="藍隊減一分" class="w-12 h-12 rounded-full bg-white text-sky-600 border-2 border-sky-300 text-[38px] font-black flex items-center justify-center leading-none btn-3d">−</button>
+            <span id="score-blue" class="bg-white text-sky-600 border-2 border-sky-300 rounded-2xl px-4 py-1 text-[42px] font-black leading-none min-w-[76px] text-center shadow-inner">0</span>
+            <button onclick="changeScore('blue', 1)" aria-label="藍隊加一分" class="w-12 h-12 rounded-full bg-sky-500 text-white border-2 border-sky-700 text-[38px] font-black flex items-center justify-center leading-none btn-3d">+</button>
+            <span class="text-[38px] font-black text-sky-800 leading-none">藍隊</span>
+            <!-- 藍隊小旗幟 SVG -->
+            <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none">
+                <rect x="12" y="10" width="6" height="46" rx="3" fill="#0369a1"/>
+                <path d="M18 12C28 10 38 18 52 14V34C38 38 28 30 18 32V12Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="15" cy="9" r="4" fill="#fbbf24"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ==================== 模式一：兩階段生活情境簡報模式 ==================== -->
+    <main id="slides-mode" class="flex-1 w-full flex flex-col items-center justify-between px-8 pt-2 pb-5 overflow-hidden">
+        
+        <!-- 中央情境卡片容器 -->
+        <div id="card-wrapper" class="w-full max-w-[1380px] flex-1 flex flex-col items-center justify-center min-h-0">
+            
+            <!-- 白色大圓角卡片 -->
+            <div id="story-card" class="story-card w-full p-4 transition-all duration-300" style="height: 76%;">
+                <div id="story-card-inner" class="story-card-dashed border-sky-400 px-10 py-6">
+                    <!-- 生活情境短文 -->
+                    <p id="story-text" class="text-[44px] xl:text-[48px] font-bold text-slate-800 text-center leading-[1.45] tracking-wide mb-5">
+                        <!-- 由 JS 填入 -->
+                    </p>
+
+                    <!-- 3 個專屬可愛 SVG 小插畫並列區 -->
+                    <div id="svg-clues-container" class="flex items-center justify-center gap-12 xl:gap-16 mt-1">
+                        <!-- 由 JS 填入 3 個 SVG -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 偶數頁：公布正確成語區 (預設隱藏) -->
+            <div id="answer-reveal-area" class="hidden w-full flex items-center justify-center gap-6 mt-3 shrink-0">
+                <!-- 左側裝飾星星 SVG -->
+                <svg class="w-16 h-16 shrink-0 svg-float-1" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 6L39.5 22.5L57 25L44 37.5L47.5 55L32 46.5L16.5 55L20 37.5L7 25L24.5 22.5L32 6Z" fill="#facc15" stroke="#ca8a04" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+
+                <!-- 超大白邊立體字成語 -->
+                <div id="idiom-answer-text" class="idiom-title-3d text-sky-600 text-center">
+                    乘風破浪
+                </div>
+
+                <!-- 右側裝飾星星 SVG -->
+                <svg class="w-16 h-16 shrink-0 svg-float-2" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 6L39.5 22.5L57 25L44 37.5L47.5 55L32 46.5L16.5 55L20 37.5L7 25L24.5 22.5L32 6Z" fill="#facc15" stroke="#ca8a04" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 底部操作按鈕列 (所有按鈕文字 >= 38px) -->
+        <footer class="w-full max-w-[1440px] flex items-center justify-between gap-4 pt-3 shrink-0">
+            <!-- 上一頁按鈕 -->
+            <button id="prev-btn" onclick="prevSlide()" class="bg-white hover:bg-slate-50 text-slate-700 border-4 border-slate-300 rounded-full px-8 py-3 text-[38px] font-black flex items-center gap-3 btn-3d">
+                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+                    <path d="M30 10L16 24L30 38" stroke="#334155" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>上一頁</span>
+            </button>
+
+            <!-- 偶數頁專用：隨堂搶答加分按鈕 -->
+            <div id="quick-award-btns" class="hidden flex items-center gap-4">
+                <button onclick="awardTeamFromSlide('red')" class="bg-rose-500 hover:bg-rose-600 text-white border-4 border-rose-700 rounded-full px-7 py-3 text-[38px] font-black flex items-center gap-2 btn-3d">
+                    <span>紅隊 +1 分</span>
+                </button>
+                <button onclick="awardTeamFromSlide('blue')" class="bg-sky-500 hover:bg-sky-600 text-white border-4 border-sky-700 rounded-full px-7 py-3 text-[38px] font-black flex items-center gap-2 btn-3d">
+                    <span>藍隊 +1 分</span>
+                </button>
+            </div>
+
+            <!-- 右側主推進按鈕：公布答案 / 下一題 / 進入小組 PK 複習賽 -->
+            <button id="next-btn" onclick="nextSlide()" class="bg-gradient-to-r from-amber-400 to-orange-500 text-white border-4 border-orange-600 rounded-full px-10 py-3 text-[40px] font-black flex items-center gap-3 btn-3d">
+                <span id="next-btn-label">公布答案</span>
+                <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                    <path d="M18 10L32 24L18 38" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </footer>
+    </main>
+
+    <!-- ==================== 模式二：壓軸小組快問快答 PK 賽 ==================== -->
+    <section id="pk-mode" class="hidden flex-1 w-full flex flex-col relative overflow-hidden">
+        
+        <!-- 頂部中央懸浮 60 秒計時器 -->
+        <div class="w-full flex justify-center items-center py-2 z-20 shrink-0">
+            <div id="pk-timer-box" class="bg-amber-300 border-4 border-amber-500 rounded-full px-8 py-2 shadow-lg flex items-center gap-3">
+                <!-- 可愛時鐘 SVG -->
+                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="34" r="24" fill="#ffffff" stroke="#b45309" stroke-width="5"/>
+                    <path d="M32 20V34L42 40" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="26" y="4" width="12" height="6" rx="3" fill="#b45309"/>
+                </svg>
+                <span class="text-[42px] font-black text-slate-800 leading-none">倒數 <span id="pk-timer" class="text-rose-600">60</span> 秒</span>
+            </div>
+        </div>
+
+        <!-- 左右雙隊分割對戰區 -->
+        <div class="flex-1 w-full flex px-4 pb-4 gap-4 min-h-0">
+            
+            <!-- 左半邊：紅隊賽區 -->
+            <div class="w-1/2 h-full bg-rose-100/90 border-4 border-rose-300 rounded-[32px] p-4 flex flex-col justify-between shadow-inner">
+                <!-- 紅隊題目卡片 -->
+                <div class="h-[42%] bg-white rounded-3xl border-4 border-dashed border-rose-300 p-4 flex flex-col justify-center items-center shadow-sm relative">
+                    <span class="bg-rose-500 text-white rounded-full px-5 py-1 text-[38px] font-black leading-none mb-2">紅隊請搶答</span>
+                    <p id="pk-question-red" class="text-[38px] font-bold text-slate-800 text-center leading-snug line-clamp-3">
+                        準備開始！
+                    </p>
+                </div>
+                <!-- 紅隊 2x2 四選一按鈕 -->
+                <div id="pk-options-red" class="h-[55%] grid grid-cols-2 grid-rows-2 gap-4">
+                    <!-- JS 動態產生 -->
+                </div>
+            </div>
+
+            <!-- 右半邊：藍隊賽區 -->
+            <div class="w-1/2 h-full bg-sky-100/90 border-4 border-sky-300 rounded-[32px] p-4 flex flex-col justify-between shadow-inner">
+                <!-- 藍隊題目卡片 -->
+                <div class="h-[42%] bg-white rounded-3xl border-4 border-dashed border-sky-300 p-4 flex flex-col justify-center items-center shadow-sm relative">
+                    <span class="bg-sky-500 text-white rounded-full px-5 py-1 text-[38px] font-black leading-none mb-2">藍隊請搶答</span>
+                    <p id="pk-question-blue" class="text-[38px] font-bold text-slate-800 text-center leading-snug line-clamp-3">
+                        準備開始！
+                    </p>
+                </div>
+                <!-- 藍隊 2x2 四選一按鈕 -->
+                <div id="pk-options-blue" class="h-[55%] grid grid-cols-2 grid-rows-2 gap-4">
+                    <!-- JS 動態產生 -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== PK 賽結束華麗結算彈窗 ==================== -->
+    <div id="pk-result-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+        <div class="bg-white rounded-[44px] border-[10px] border-amber-400 max-w-4xl w-full p-10 text-center shadow-2xl flex flex-col items-center">
+            
+            <!-- 純手工繪製金牌大獎盃 SVG -->
+            <svg class="w-36 h-36 mb-2 svg-float-1" viewBox="0 0 128 128" fill="none">
+                <path d="M36 28H18C18 48 28 60 42 62" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+                <path d="M92 28H110C110 48 100 60 86 62" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+                <path d="M34 18H94V52C94 70 80 84 64 84C48 84 34 70 34 52V18Z" fill="#fbbf24" stroke="#d97706" stroke-width="6" stroke-linejoin="round"/>
+                <rect x="56" y="84" width="16" height="20" fill="#d97706"/>
+                <rect x="38" y="102" width="52" height="14" rx="7" fill="#b45309"/>
+                <path d="M64 34L69 45L81 47L72 55L74 67L64 61L54 67L56 55L47 47L59 45L64 34Z" fill="#ffffff"/>
+            </svg>
+
+            <h2 id="pk-winner-announcement" class="text-[58px] font-black text-amber-600 mb-6 leading-tight">
+                時間到！紅隊大獲全勝！
+            </h2>
+
+            <!-- 紅藍最終得分對比 -->
+            <div class="w-full flex justify-center gap-8 mb-8">
+                <div class="flex-1 bg-rose-100 border-4 border-rose-400 rounded-3xl py-5 px-6">
+                    <div class="text-[40px] font-black text-rose-800">紅隊總分</div>
+                    <div id="final-red-score" class="text-[64px] font-black text-rose-600 leading-tight">0</div>
+                </div>
+                <div class="flex-1 bg-sky-100 border-4 border-sky-400 rounded-3xl py-5 px-6">
+                    <div class="text-[40px] font-black text-sky-800">藍隊總分</div>
+                    <div id="final-blue-score" class="text-[64px] font-black text-sky-600 leading-tight">0</div>
+                </div>
+            </div>
+
+            <!-- 操作按鈕 -->
+            <div class="flex items-center justify-center gap-6 w-full">
+                <button onclick="restartPKGame()" class="bg-gradient-to-r from-emerald-400 to-green-600 text-white border-4 border-green-700 rounded-full px-9 py-4 text-[40px] font-black btn-3d">
+                    再玩一次 PK
+                </button>
+                <button onclick="resetToFirstSlide()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 border-4 border-amber-600 rounded-full px-9 py-4 text-[40px] font-black btn-3d">
+                    回到簡報首頁
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. Web Audio API 可愛合成音效系統 (完全無需外部音檔)
+           ========================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, type, duration, delay = 0, volume = 0.25) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                
+                gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + duration);
+            } catch (e) {
+                // 忽略瀏覽器自動播放限制錯誤
+            }
+        }
+
+        const SFX = {
+            flip: () => {
+                playTone(520, 'sine', 0.12, 0, 0.2);
+                playTone(680, 'sine', 0.15, 0.06, 0.2);
+            },
+            reveal: () => {
+                playTone(523.25, 'triangle', 0.18, 0, 0.28);    // C5
+                playTone(659.25, 'triangle', 0.18, 0.09, 0.28); // E5
+                playTone(783.99, 'triangle', 0.18, 0.18, 0.28); // G5
+                playTone(1046.50, 'triangle', 0.4, 0.27, 0.32); // C6
+            },
+            correct: () => {
+                playTone(659.25, 'sine', 0.14, 0, 0.26);
+                playTone(880.00, 'sine', 0.28, 0.09, 0.28);
+            },
+            wrong: () => {
+                playTone(220, 'sawtooth', 0.16, 0, 0.18);
+                playTone(185, 'sawtooth', 0.22, 0.11, 0.18);
+            },
+            tick: () => {
+                playTone(880, 'sine', 0.07, 0, 0.15);
+            },
+            win: () => {
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((n, i) => playTone(n, 'triangle', 0.22, i * 0.12, 0.28));
+            }
+        };
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const onIcon = document.getElementById('icon-sound-on');
+            const offIcon = document.getElementById('icon-sound-off');
+            const label = document.getElementById('sound-label');
+            if (soundEnabled) {
+                onIcon.classList.remove('hidden');
+                offIcon.classList.add('hidden');
+                label.textContent = '音效開';
+                SFX.flip();
+            } else {
+                onIcon.classList.add('hidden');
+                offIcon.classList.remove('hidden');
+                label.textContent = '音效關';
+            }
+        }
+
+        /* ==========================================================================
+           2. 成語題庫與純手工精緻 SVG 插畫資料 (共 5 題 × 3 張專屬插畫)
+           ========================================================================== */
+        const IDIOMS_DATA = [
+            {
+                idiom: "乘風破浪",
+                themeClass: "theme-0",
+                borderColor: "#38bdf8", // sky-400
+                textColor: "#0284c7",   // sky-600
+                story: "小帆船遇到大風大浪也不害怕，勇敢地乘著風、衝破海浪往前航行，就像我們遇到困難時勇敢向前衝一樣！",
+                svgs: [
+                    // (1) 微笑揚帆的小帆船
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <rect x="57" y="14" width="6" height="68" rx="3" fill="#92400e"/>
+                        <path d="M63 18L102 68H63V18Z" fill="#fb7185" stroke="#be123c" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M55 26L22 68H55V26Z" fill="#fde047" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M16 74H104L92 98H28L16 74Z" fill="#38bdf8" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/>
+                        <circle cx="48" cy="85" r="3" fill="#0f172a"/>
+                        <circle cx="72" cy="85" r="3" fill="#0f172a"/>
+                        <path d="M55 88C58 92 62 92 65 88" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                    </svg>`,
+                    // (2) 捲起白色浪花的藍色大海浪
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <path d="M12 88C24 64 46 34 74 36C92 38 98 54 84 62C74 68 64 60 68 52C52 54 44 74 56 88H108V102H12V88Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/>
+                        <circle cx="88" cy="30" r="6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+                        <circle cx="102" cy="44" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+                        <circle cx="34" cy="48" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+                    </svg>`,
+                    // (3) 吹著氣的可愛雲朵微風
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <path d="M30 72H82C94 72 102 64 102 53C102 43 94 35 84 35C81 23 70 15 57 15C42 15 30 26 29 40C20 42 14 49 14 57C14 66 21 72 30 72Z" fill="#f8fafc" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
+                        <circle cx="48" cy="48" r="3.5" fill="#1e293b"/>
+                        <circle cx="68" cy="48" r="3.5" fill="#1e293b"/>
+                        <circle cx="76" cy="57" r="4.5" fill="#fb7185"/>
+                        <path d="M84 58H110M92 68H114" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "欣欣向榮",
+                themeClass: "theme-1",
+                borderColor: "#4ade80", // green-400
+                textColor: "#16a34a",   // green-600
+                story: "春天到了，校園花圃裡的小花和嫩芽在溫暖陽光下拼命長大，變得很有朝氣、充滿生命力！",
+                svgs: [
+                    // (1) 笑咪咪的溫暖太陽
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="60" r="30" fill="#fde047" stroke="#eab308" stroke-width="4"/>
+                        <path d="M60 12V22M60 98V108M12 60H22M98 60H108M26 26L33 33M87 87L94 94M94 26L87 33M33 87L26 94" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M47 56C49 52 53 52 55 56" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M65 56C67 52 71 52 73 56" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M51 67C55 73 65 73 69 67" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="44" cy="64" r="4" fill="#fb7185" opacity="0.7"/>
+                        <circle cx="76" cy="64" r="4" fill="#fb7185" opacity="0.7"/>
+                    </svg>`,
+                    // (2) 冒出綠葉的可愛嫩芽盆栽
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <path d="M36 72H84L78 104H42L36 72Z" fill="#fb923c" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
+                        <rect x="31" y="64" width="58" height="10" rx="5" fill="#fdba74" stroke="#c2410c" stroke-width="4"/>
+                        <path d="M60 64V34" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M60 44C42 44 32 32 34 20C48 20 60 30 60 44Z" fill="#4ade80" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M60 36C78 36 88 24 86 12C72 12 60 22 60 36Z" fill="#86efac" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+                    </svg>`,
+                    // (3) 盛開的粉紅與鵝黃色小花朵
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <path d="M60 64V106" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M60 88C74 88 82 80 82 72C70 72 60 78 60 88Z" fill="#4ade80" stroke="#16a34a" stroke-width="3.5"/>
+                        <circle cx="60" cy="26" r="14" fill="#f472b6" stroke="#db2777" stroke-width="3.5"/>
+                        <circle cx="60" cy="66" r="14" fill="#f472b6" stroke="#db2777" stroke-width="3.5"/>
+                        <circle cx="40" cy="46" r="14" fill="#f472b6" stroke="#db2777" stroke-width="3.5"/>
+                        <circle cx="80" cy="46" r="14" fill="#f472b6" stroke="#db2777" stroke-width="3.5"/>
+                        <circle cx="60" cy="46" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="3.5"/>
+                        <circle cx="55" cy="44" r="2.5" fill="#78350f"/>
+                        <circle cx="65" cy="44" r="2.5" fill="#78350f"/>
+                        <path d="M56 50C58 53 62 53 64 50" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "發人深省",
+                themeClass: "theme-2",
+                borderColor: "#2dd4bf", // teal-400
+                textColor: "#0f766e",   // teal-700
+                story: "老師講完一個寓言故事後，全班都安靜下來低頭思考，覺得這個故事很有道理，讓人想了好久好久。",
+                svgs: [
+                    // (1) 打開的魔法故事書
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <path d="M16 34C32 28 48 32 60 42C72 32 88 28 104 34V92C88 86 72 90 60 100C48 90 32 86 16 92V34Z" fill="#ffffff" stroke="#0d9488" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M60 42V100" stroke="#0d9488" stroke-width="4"/>
+                        <path d="M26 48H48M26 60H48M26 72H44" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M72 48H94M72 60H94M72 72H88" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M60 14L63 22L71 25L63 28L60 36L57 28L49 25L57 22L60 14Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                    </svg>`,
+                    // (2) 托著下巴認真思考的小學生可愛頭像
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="56" r="32" fill="#fed7aa" stroke="#9a3412" stroke-width="4"/>
+                        <path d="M28 52C28 30 44 20 60 20C76 20 92 30 92 52C82 40 70 36 60 36C48 36 38 42 28 52Z" fill="#334155"/>
+                        <circle cx="48" cy="54" r="3.5" fill="#1e293b"/>
+                        <circle cx="72" cy="54" r="3.5" fill="#1e293b"/>
+                        <path d="M44 46L52 48M76 46L68 48" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="62" cy="68" r="4" fill="#ea580c"/>
+                        <path d="M46 96C46 82 54 76 64 76L72 86" fill="#fed7aa" stroke="#9a3412" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`,
+                    // (3) 頭頂冒出閃亮光芒的小燈泡
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <path d="M42 66C36 60 34 52 34 45C34 30 46 18 60 18C74 18 86 30 86 45C86 52 84 60 78 66L74 78H46L42 66Z" fill="#fef08a" stroke="#ca8a04" stroke-width="4.5" stroke-linejoin="round"/>
+                        <rect x="48" y="84" width="24" height="8" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+                        <rect x="52" y="96" width="16" height="8" rx="4" fill="#64748b"/>
+                        <path d="M52 54L58 44L64 52L70 42" stroke="#eab308" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M60 6V12M20 44H12M108 44H100M28 18L34 24M92 18L86 24" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "野心勃勃",
+                themeClass: "theme-3",
+                borderColor: "#fb923c", // orange-400
+                textColor: "#ea580c",   // orange-600
+                story: "阿凱不只要當班長，還立志要拿到全校運動會冠軍、當上學生會長，心裡充滿了超大的目標和企圖心！",
+                svgs: [
+                    // (1) 金色閃亮的冠軍皇冠
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <path d="M20 84L14 36L42 56L60 26L78 56L106 36L100 84H20Z" fill="#facc15" stroke="#b45309" stroke-width="4.5" stroke-linejoin="round"/>
+                        <rect x="20" y="88" width="80" height="12" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="4"/>
+                        <circle cx="60" cy="64" r="7" fill="#f43f5e" stroke="#9f1239" stroke-width="3"/>
+                        <circle cx="38" cy="70" r="5" fill="#38bdf8"/>
+                        <circle cx="82" cy="70" r="5" fill="#38bdf8"/>
+                    </svg>`,
+                    // (2) 寫著第1名的金牌獎牌
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <path d="M36 14H54L60 44H46L36 14Z" fill="#ef4444" stroke="#991b1b" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M84 14H66L60 44H74L84 14Z" fill="#3b82f6" stroke="#1e40af" stroke-width="3.5" stroke-linejoin="round"/>
+                        <circle cx="60" cy="74" r="30" fill="#fde047" stroke="#ca8a04" stroke-width="5"/>
+                        <circle cx="60" cy="74" r="22" fill="#facc15" stroke="#eab308" stroke-width="2.5"/>
+                        <path d="M55 64L62 59V88M53 88H70" stroke="#92400e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`,
+                    // (3) 燃燒著熱情小火苗的星星徽章
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <path d="M60 14C78 32 94 48 94 72C94 92 79 106 60 106C41 106 26 92 26 72C26 56 36 42 44 34C44 44 50 48 52 44C52 32 56 22 60 14Z" fill="#fb923c" stroke="#c2410c" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M60 48C68 58 76 66 76 80C76 90 69 98 60 98C51 98 44 90 44 80C44 68 52 58 60 48Z" fill="#fef08a"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "賞心悅目",
+                themeClass: "theme-4",
+                borderColor: "#c084fc", // purple-400
+                textColor: "#9333ea",   // purple-600
+                story: "週末全家去公園野餐，看到藍天白雲、綠油油的草地和美麗的彩虹，讓人看了心情變得超級愉快！",
+                svgs: [
+                    // (1) 繽紛的七彩小彩虹與白雲
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <path d="M22 82C22 54 40 34 60 34C80 34 98 54 98 82" stroke="#f43f5e" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M30 82C30 60 44 43 60 43C76 43 90 60 90 82" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M38 82C38 66 48 52 60 52C72 52 82 66 82 82" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+                        <circle cx="24" cy="84" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="3.5"/>
+                        <circle cx="96" cy="84" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="3.5"/>
+                    </svg>`,
+                    // (2) 冒出愛心眼、開心微笑的可愛臉龐
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="60" r="38" fill="#fde047" stroke="#ca8a04" stroke-width="4.5"/>
+                        <path d="M44 48C41 44 35 45 35 51C35 56 44 62 44 62C44 62 53 56 53 51C53 45 47 44 44 48Z" fill="#f43f5e"/>
+                        <path d="M76 48C73 44 67 45 67 51C67 56 76 62 76 62C76 62 85 56 85 51C85 45 79 44 76 48Z" fill="#f43f5e"/>
+                        <path d="M44 72C48 84 72 84 76 72" fill="#f43f5e" stroke="#9f1239" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>`,
+                    // (3) 隨風搖擺的兩朵可愛小鬱金香
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <path d="M42 56V102M78 62V102" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M42 84C28 84 22 74 24 66C34 66 42 74 42 84Z" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+                        <path d="M78 88C92 88 98 78 96 70C86 70 78 78 78 88Z" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+                        <path d="M26 30L34 38L42 26L50 38L58 30V48C58 57 51 62 42 62C33 62 26 57 26 48V30Z" fill="#fb7185" stroke="#be123c" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M62 36L70 44L78 32L86 44L94 36V54C94 63 87 68 78 68C69 68 62 63 62 54V36Z" fill="#c084fc" stroke="#7e22ce" stroke-width="3.5" stroke-linejoin="round"/>
+                    </svg>`
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           3. 狀態管理：簡報投影片與紅藍小組分數
+           ========================================================================== */
+        let currentMode = 'slides'; // 'slides' | 'pk'
+        let currentSlideIndex = 0;  // 0 ~ 9 (共 5 題 × 2 頁：偶數為題目頁，奇數為解答頁)
+        let scores = { red: 0, blue: 0 };
+
+        function changeScore(team, delta) {
+            scores[team] = Math.max(0, scores[team] + delta);
+            const scoreEl = document.getElementById(`score-${team}`);
+            const cardEl = document.getElementById(`${team}-score-card`);
+            scoreEl.textContent = scores[team];
+            
+            if (delta > 0) {
+                SFX.correct();
+                cardEl.classList.remove('score-bounce');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('score-bounce');
+            } else {
+                SFX.flip();
+            }
+        }
+
+        function awardTeamFromSlide(team) {
+            changeScore(team, 1);
+        }
+
+        /* ==========================================================================
+           4. 簡報模式渲染與換頁邏輯 (奇數頁題目、偶數頁公布成語)
+           ========================================================================== */
+        function renderSlide() {
+            const totalSlides = IDIOMS_DATA.length * 2;
+            const questionIdx = Math.floor(currentSlideIndex / 2);
+            const isAnswerPage = (currentSlideIndex % 2 === 1);
+            const data = IDIOMS_DATA[questionIdx];
+
+            // 更新背景馬卡龍漸層主題
+            document.body.className = `${data.themeClass} flex flex-col justify-between`;
+
+            // 更新頂部題號指示
+            document.getElementById('progress-text').textContent = `第 ${questionIdx + 1} / ${IDIOMS_DATA.length} 題`;
+
+            // 更新卡片樣式與內容
+            const storyCard = document.getElementById('story-card');
+            const storyCardInner = document.getElementById('story-card-inner');
+            const storyText = document.getElementById('story-text');
+            const svgContainer = document.getElementById('svg-clues-container');
+            const answerRevealArea = document.getElementById('answer-reveal-area');
+            const idiomAnswerText = document.getElementById('idiom-answer-text');
+            const quickAwardBtns = document.getElementById('quick-award-btns');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtnLabel = document.getElementById('next-btn-label');
+
+            storyCardInner.style.borderColor = data.borderColor;
+            storyText.textContent = data.story;
+            svgContainer.innerHTML = data.svgs.join('');
+
+            if (!isAnswerPage) {
+                // 【情境題目頁】卡片置中放大，隱藏解答區
+                storyCard.style.height = '82%';
+                storyText.className = 'text-[46px] xl:text-[50px] font-bold text-slate-800 text-center leading-[1.48] tracking-wide mb-6';
+                answerRevealArea.classList.add('hidden');
+                quickAwardBtns.classList.add('hidden');
+                nextBtnLabel.textContent = '公布答案';
+            } else {
+                // 【公布成語頁】卡片微上移緊湊，卡片正下方彈出超大白邊立體成語
+                storyCard.style.height = '62%';
+                storyText.className = 'text-[40px] xl:text-[42px] font-bold text-slate-800 text-center leading-[1.38] tracking-wide mb-3';
+                
+                // 縮小一點 SVG 讓解答區更寬敞
+                svgContainer.querySelectorAll('svg').forEach(svg => {
+                    svg.classList.remove('w-36', 'h-36');
+                    svg.classList.add('w-28', 'h-28');
+                });
+
+                idiomAnswerText.textContent = data.idiom;
+                idiomAnswerText.style.color = data.textColor;
+                
+                // 重新觸發彈出動畫
+                idiomAnswerText.style.animation = 'none';
+                void idiomAnswerText.offsetWidth;
+                idiomAnswerText.style.animation = '';
+
+                answerRevealArea.classList.remove('hidden');
+                quickAwardBtns.classList.remove('hidden');
+
+                if (currentSlideIndex === totalSlides - 1) {
+                    nextBtnLabel.textContent = '進入小組 PK 複習賽';
+                } else {
+                    nextBtnLabel.textContent = '下一題';
+                }
+            }
+
+            // 第一頁時停用上一頁按鈕
+            prevBtn.disabled = (currentSlideIndex === 0);
+        }
+
+        function nextSlide() {
+            const totalSlides = IDIOMS_DATA.length * 2;
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                renderSlide();
+                if (currentSlideIndex % 2 === 1) {
+                    SFX.reveal();
+                } else {
+                    SFX.flip();
+                }
+            } else {
+                // 最後一頁按下去 -> 進入小組 PK 複習賽
+                startPKMode();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+                SFX.flip();
+            }
+        }
+
+        /* ==========================================================================
+           5. 壓軸小組快問快答 PK 賽邏輯 (左右雙隊獨立出題、大螢幕雙人同時觸控)
+           ========================================================================== */
+        let pkInterval = null;
+        let pkTimeLeft = 60;
+        let isPKRunning = false;
+        let pkCurrentQuestion = { red: null, blue: null };
+
+        function startPKMode() {
+            currentMode = 'pk';
+            SFX.reveal();
+
+            // 切換畫面顯示 (隱藏簡報與直接PK鈕，顯示PK賽區與回簡報鈕)
+            document.getElementById('slides-mode').classList.add('hidden');
+            document.getElementById('slide-indicator').classList.add('hidden');
+            document.getElementById('direct-pk-btn').classList.add('hidden');
+            document.getElementById('pk-mode').classList.remove('hidden');
+            document.getElementById('back-to-slides-btn').classList.remove('hidden');
+            document.getElementById('pk-result-modal').classList.add('hidden');
+
+            // 初始化 PK 狀態 (保留目前計分板分數，方便接續競賽)
+            pkTimeLeft = 60;
+            isPKRunning = true;
+            const timerEl = document.getElementById('pk-timer');
+            const timerBox = document.getElementById('pk-timer-box');
+            timerEl.textContent = pkTimeLeft;
+            timerBox.classList.remove('animate-pulse', 'bg-rose-200', 'border-rose-500');
+
+            // 兩隊各自獨立出第一題
+            generatePKQuestion('red');
+            generatePKQuestion('blue');
+
+            clearInterval(pkInterval);
+            pkInterval = setInterval(() => {
+                pkTimeLeft--;
+                timerEl.textContent = pkTimeLeft;
+
+                if (pkTimeLeft <= 10 && pkTimeLeft > 0) {
+                    timerBox.classList.add('animate-pulse', 'bg-rose-200', 'border-rose-500');
+                    SFX.tick();
+                }
+
+                if (pkTimeLeft <= 0) {
+                    endPKGame();
+                }
+            }, 1000);
+        }
+
+        function generatePKQuestion(team) {
+            if (!isPKRunning) return;
+
+            // 避免連續兩次抽到同一題
+            let candidates = IDIOMS_DATA.filter(item => item.idiom !== pkCurrentQuestion[team]?.idiom);
+            if (candidates.length === 0) candidates = IDIOMS_DATA;
+            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+            pkCurrentQuestion[team] = chosen;
+
+            // 顯示情境題目
+            document.getElementById(`pk-question-${team}`).textContent = chosen.story;
+
+            // 準備 4 個選項 (1 正確 + 3 干擾)
+            let options = [chosen.idiom];
+            const allIdioms = IDIOMS_DATA.map(d => d.idiom);
+            while (options.length < 4) {
+                const rand = allIdioms[Math.floor(Math.random() * allIdioms.length)];
+                if (!options.includes(rand)) {
+                    options.push(rand);
+                }
+            }
+            // 洗牌
+            options.sort(() => Math.random() - 0.5);
+
+            // 渲染 2x2 超大觸控按鈕
+            const optionsContainer = document.getElementById(`pk-options-${team}`);
+            optionsContainer.innerHTML = '';
+
+            const btnTheme = team === 'red'
+                ? 'bg-white hover:bg-rose-50 border-rose-400 text-rose-900'
+                : 'bg-white hover:bg-sky-50 border-sky-400 text-sky-900';
+
+            options.forEach(idiomText => {
+                const btn = document.createElement('button');
+                btn.className = `${btnTheme} rounded-3xl border-4 text-[44px] xl:text-[48px] font-black tracking-wider flex items-center justify-center w-full h-full btn-3d`;
+                btn.textContent = idiomText;
+
+                let handled = false;
+                const onSelect = (e) => {
+                    e.preventDefault();
+                    if (handled || !isPKRunning) return;
+                    handled = true;
+                    setTimeout(() => { handled = false; }, 250);
+                    handlePKAnswer(team, idiomText, btn);
+                };
+
+                btn.addEventListener('touchstart', onSelect, { passive: false });
+                btn.addEventListener('mousedown', onSelect);
+
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handlePKAnswer(team, selectedIdiom, btnEl) {
+            if (!isPKRunning) return;
+            const correctIdiom = pkCurrentQuestion[team].idiom;
+
+            if (selectedIdiom === correctIdiom) {
+                btnEl.classList.add('flash-success');
+                changeScore(team, 1);
+                setTimeout(() => {
+                    if (isPKRunning) generatePKQuestion(team);
+                }, 380);
+            } else {
+                SFX.wrong();
+                btnEl.classList.remove('flash-error');
+                void btnEl.offsetWidth;
+                btnEl.classList.add('flash-error');
+            }
+        }
+
+        function endPKGame() {
+            isPKRunning = false;
+            clearInterval(pkInterval);
+            SFX.win();
+
+            document.getElementById('final-red-score').textContent = scores.red;
+            document.getElementById('final-blue-score').textContent = scores.blue;
+
+            const winnerEl = document.getElementById('pk-winner-announcement');
+            if (scores.red > scores.blue) {
+                winnerEl.textContent = '時間到！紅隊大獲全勝！';
+                winnerEl.className = 'text-[58px] font-black text-rose-600 mb-6 leading-tight';
+            } else if (scores.blue > scores.red) {
+                winnerEl.textContent = '時間到！藍隊大獲全勝！';
+                winnerEl.className = 'text-[58px] font-black text-sky-600 mb-6 leading-tight';
+            } else {
+                winnerEl.textContent = '時間到！紅藍兩隊平手！';
+                winnerEl.className = 'text-[58px] font-black text-purple-600 mb-6 leading-tight';
+            }
+
+            document.getElementById('pk-result-modal').classList.remove('hidden');
+        }
+
+        function restartPKGame() {
+            scores.red = 0;
+            scores.blue = 0;
+            document.getElementById('score-red').textContent = '0';
+            document.getElementById('score-blue').textContent = '0';
+            startPKMode();
+        }
+
+        function switchToSlidesMode() {
+            isPKRunning = false;
+            clearInterval(pkInterval);
+            currentMode = 'slides';
+
+            document.getElementById('pk-mode').classList.add('hidden');
+            document.getElementById('pk-result-modal').classList.add('hidden');
+            document.getElementById('back-to-slides-btn').classList.add('hidden');
+            document.getElementById('slides-mode').classList.remove('hidden');
+            document.getElementById('slide-indicator').classList.remove('hidden');
+            document.getElementById('direct-pk-btn').classList.remove('hidden');
+            renderSlide();
+        }
+
+        function resetToFirstSlide() {
+            scores.red = 0;
+            scores.blue = 0;
+            document.getElementById('score-red').textContent = '0';
+            document.getElementById('score-blue').textContent = '0';
+            currentSlideIndex = 0;
+            switchToSlidesMode();
+        }
+
+        /* ==========================================================================
+           2. 第八課成語題庫與純手工精緻 SVG 插畫資料 (共 5 題 × 3 張專屬插畫)
+           ========================================================================== */
+        const IDIOMS_DATA = [
+            {
+                idiom: "物以類聚",
+                themeClass: "theme-2",
+                borderColor: "#34d399", // emerald-400
+                textColor: "#059669",   // emerald-600
+                story: "下課時間，喜歡畫畫的同學都會自動圍在一起畫漫畫，愛打籃球的同學也都聚在球場上，真是太有趣了！",
+                pkHint: "愛畫畫的同學聚在一起，愛打球的也聚在一起。",
+                svgs: [
+                    // (1) 可愛調色盤與畫筆
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <path d="M58 20C32 20 14 38 14 62C14 84 32 100 54 100C62 100 66 95 66 89C66 85 63 82 63 78C63 73 67 70 73 70H82C96 70 106 60 106 48C106 31 85 20 58 20Z" fill="#fef3c7" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+                        <circle cx="38" cy="46" r="7" fill="#f43f5e"/>
+                        <circle cx="60" cy="36" r="7" fill="#facc15"/>
+                        <circle cx="82" cy="44" r="7" fill="#38bdf8"/>
+                        <circle cx="34" cy="68" r="7" fill="#4ade80"/>
+                        <circle cx="48" cy="84" r="5" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+                        <path d="M74 96L98 62" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M96 64C100 54 108 50 112 54C114 58 108 66 100 68L96 64Z" fill="#ec4899" stroke="#9d174d" stroke-width="3"/>
+                    </svg>`,
+                    // (2) 橘色籃球
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="60" r="42" fill="#fb923c" stroke="#c2410c" stroke-width="4.5"/>
+                        <path d="M18 60H102M60 18V102" stroke="#7c2d12" stroke-width="4"/>
+                        <path d="M30 30C44 44 44 76 30 90" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M90 30C76 44 76 76 90 90" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="46" cy="42" r="5" fill="#fed7aa" opacity="0.75"/>
+                    </svg>`,
+                    // (3) 三個手拉手開心微笑的小朋友頭像
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <!-- 左小朋友 -->
+                        <circle cx="28" cy="62" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5"/>
+                        <path d="M10 60C10 48 18 42 28 42C38 42 46 48 46 60C38 52 18 52 10 60Z" fill="#334155"/>
+                        <circle cx="23" cy="62" r="2.5" fill="#1e293b"/>
+                        <circle cx="33" cy="62" r="2.5" fill="#1e293b"/>
+                        <path d="M24 68C26 71 30 71 32 68" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- 右小朋友 -->
+                        <circle cx="92" cy="62" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5"/>
+                        <path d="M74 60C74 48 82 42 92 42C102 42 110 48 110 60C102 52 82 52 74 60Z" fill="#78350f"/>
+                        <circle cx="87" cy="62" r="2.5" fill="#1e293b"/>
+                        <circle cx="97" cy="62" r="2.5" fill="#1e293b"/>
+                        <path d="M88 68C90 71 94 71 96 68" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- 中間小朋友 -->
+                        <circle cx="60" cy="48" r="21" fill="#fde68a" stroke="#92400e" stroke-width="3.5"/>
+                        <path d="M39 46C39 32 48 25 60 25C72 25 81 32 81 46C72 37 48 37 39 46Z" fill="#b45309"/>
+                        <circle cx="54" cy="48" r="2.8" fill="#1e293b"/>
+                        <circle cx="66" cy="48" r="2.8" fill="#1e293b"/>
+                        <path d="M55 55C58 59 62 59 65 55" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- 底部連結笑臉弧線 -->
+                        <path d="M24 88C40 100 80 100 96 88" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "守口如瓶",
+                themeClass: "theme-3",
+                borderColor: "#fb7185", // rose-400
+                textColor: "#e11d48",   // rose-600
+                story: "小美答應好朋友絕對不把生日驚喜說出去，不管別人怎麼追問，她都把嘴巴閉得緊緊的，一個字也不漏出來！",
+                pkHint: "答應朋友保守祕密，嘴巴閉緊緊一個字也不說。",
+                svgs: [
+                    // (1) 貼上叉叉膠帶閉緊嘴巴的可愛小臉
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="60" r="40" fill="#fde047" stroke="#ca8a04" stroke-width="4.5"/>
+                        <circle cx="44" cy="46" r="4.5" fill="#1e293b"/>
+                        <circle cx="76" cy="46" r="4.5" fill="#1e293b"/>
+                        <circle cx="34" cy="58" r="5" fill="#fb7185" opacity="0.65"/>
+                        <circle cx="86" cy="58" r="5" fill="#fb7185" opacity="0.65"/>
+                        <!-- 叉叉膠帶 -->
+                        <rect x="42" y="68" width="36" height="11" rx="4" transform="rotate(-22 60 73)" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+                        <rect x="42" y="68" width="36" height="11" rx="4" transform="rotate(22 60 73)" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+                    </svg>`,
+                    // (2) 插著軟木塞密封的玻璃瓶
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <!-- 軟木塞 -->
+                        <path d="M48 16H72L69 32H51L48 16Z" fill="#d97706" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- 瓶身 -->
+                        <path d="M48 32H72V44L88 60V96C88 102 83 106 77 106H43C37 106 32 102 32 96V60L48 44V32Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="4.5" stroke-linejoin="round"/>
+                        <rect x="44" y="29" width="32" height="7" rx="3.5" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                        <!-- 瓶內小星星祕密 -->
+                        <path d="M60 66L63.5 74L72 75L65.5 81L67 89.5L60 85.5L53 89.5L54.5 81L48 75L56.5 74L60 66Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>`,
+                    // (3) 金色小鎖頭
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <path d="M40 52V38C40 26 49 18 60 18C71 18 80 26 80 38V52" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="28" y="50" width="64" height="52" rx="14" fill="#facc15" stroke="#b45309" stroke-width="4.5"/>
+                        <circle cx="60" cy="71" r="7" fill="#78350f"/>
+                        <path d="M60 75V88" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "寄人籬下",
+                themeClass: "theme-4",
+                borderColor: "#c084fc", // purple-400
+                textColor: "#7e22ce",   // purple-700
+                story: "小麻雀還不會自己築巢，只好暫時借住在喜鵲家的屋簷下，凡事都要看別人的臉色，心裡覺得好不自在。",
+                pkHint: "自己還無法獨立，只好借住在別人家裡生活。",
+                svgs: [
+                    // (1) 木頭小籬笆與屋簷
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <rect x="16" y="54" width="88" height="10" rx="4" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+                        <rect x="16" y="78" width="88" height="10" rx="4" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+                        <path d="M24 34L32 24L40 34V102H24V34Z" fill="#fbbf24" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M52 34L60 24L68 34V102H52V34Z" fill="#fbbf24" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M80 34L88 24L96 34V102H80V34Z" fill="#fbbf24" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
+                    </svg>`,
+                    // (2) 一隻背著小包袱的可愛小麻雀
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <!-- 身體與頭 -->
+                        <ellipse cx="56" cy="68" rx="28" ry="22" fill="#d97706" stroke="#78350f" stroke-width="4"/>
+                        <circle cx="42" cy="48" r="18" fill="#b45309" stroke="#78350f" stroke-width="4"/>
+                        <!-- 嘴巴與眼睛 -->
+                        <path d="M24 48L14 52L24 56Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="36" cy="45" r="3" fill="#ffffff"/>
+                        <circle cx="35" cy="45" r="1.5" fill="#0f172a"/>
+                        <!-- 小包袱與木棍 -->
+                        <path d="M44 64L96 42" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="88" cy="56" r="13" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5"/>
+                        <!-- 小腳丫 -->
+                        <path d="M48 90V102M64 90V102" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`,
+                    // (3) 一間溫馨但屬於別人的大房子
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <rect x="26" y="54" width="68" height="48" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+                        <path d="M16 58L60 20L104 58H16Z" fill="#f43f5e" stroke="#9f1239" stroke-width="4" stroke-linejoin="round"/>
+                        <rect x="50" y="72" width="20" height="30" rx="4" fill="#fb923c" stroke="#9a3412" stroke-width="3.5"/>
+                        <rect x="34" y="64" width="12" height="12" rx="2" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>
+                        <rect x="74" y="64" width="12" height="12" rx="2" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "志同道合",
+                themeClass: "theme-1",
+                borderColor: "#facc15", // yellow-400
+                textColor: "#d97706",   // amber-600
+                story: "阿明和小華都夢想長大後要當保護森林的巡山員，兩人想法一模一樣，每天一起觀察植物、互相加油打氣！",
+                pkHint: "兩個人夢想與興趣一模一樣，一起朝目標前進。",
+                svgs: [
+                    // (1) 兩顆連在一起發光的愛心
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <path d="M44 46C38 36 22 38 22 54C22 68 44 84 44 84C44 84 66 68 66 54C66 38 50 36 44 46Z" fill="#fb7185" stroke="#be123c" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M76 52C70 42 54 44 54 60C54 74 76 90 76 90C76 90 98 74 98 60C98 44 82 42 76 52Z" fill="#facc15" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M60 18L63 26L71 29L63 32L60 40L57 32L49 29L57 26L60 18Z" fill="#38bdf8"/>
+                    </svg>`,
+                    // (2) 綠色小樹苗與放大鏡
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <!-- 小樹苗 -->
+                        <path d="M42 98V62" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M42 72C26 72 18 60 20 50C32 50 42 58 42 72Z" fill="#4ade80" stroke="#15803d" stroke-width="3.5"/>
+                        <path d="M42 64C58 64 66 52 64 42C52 42 42 50 42 64Z" fill="#86efac" stroke="#15803d" stroke-width="3.5"/>
+                        <path d="M24 98H60" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                        <!-- 放大鏡 -->
+                        <circle cx="76" cy="46" r="20" fill="#e0f2fe" fill-opacity="0.7" stroke="#0284c7" stroke-width="5"/>
+                        <path d="M90 60L106 78" stroke="#0369a1" stroke-width="7" stroke-linecap="round"/>
+                    </svg>`,
+                    // (3) 兩隻一起擊掌的小手與閃亮光芒
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <path d="M36 96L26 60C24 54 32 51 35 57L42 72L44 42C44 36 52 36 52 42V72L56 46C57 40 64 42 63 48L58 96H36Z" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M84 96L94 60C96 54 88 51 85 57L78 72L76 42C76 36 68 36 68 42V72L64 46C63 40 56 42 57 48L62 96H84Z" fill="#fde68a" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M60 14V26M42 22L48 30M78 22L72 30" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>`
+                ]
+            },
+            {
+                idiom: "金蟬脫殼",
+                themeClass: "theme-0",
+                borderColor: "#38bdf8", // sky-400
+                textColor: "#0284c7",   // sky-600
+                story: "小偵探在玩捉迷藏時，把外套掛在樹枝上當作假人，自己卻悄悄躲進草叢裡，成功騙過大家溜走了！",
+                pkHint: "留下外套當作掩護，自己悄悄溜走順利脫身。",
+                svgs: [
+                    // (1) 樹枝上空空的透明金黃蟬殼
+                    `<svg class="w-36 h-36 svg-float-1" viewBox="0 0 120 120" fill="none">
+                        <!-- 樹枝 -->
+                        <path d="M16 92C44 86 76 74 104 54" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>
+                        <!-- 金黃色蟬殼 -->
+                        <ellipse cx="60" cy="54" rx="18" ry="28" transform="rotate(-20 60 54)" fill="#fef08a" stroke="#ca8a04" stroke-width="4" stroke-dasharray="6 4"/>
+                        <circle cx="50" cy="30" r="11" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/>
+                        <path d="M42 48L30 56M46 62L34 72M70 42L82 46M74 56L86 62" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>`,
+                    // (2) 掛在衣架上的可愛小外套
+                    `<svg class="w-36 h-36 svg-float-2" viewBox="0 0 120 120" fill="none">
+                        <!-- 衣架 -->
+                        <path d="M60 16C64 16 66 20 63 23L60 26L34 40H86L60 26" stroke="#64748b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- 外套 -->
+                        <path d="M36 40L18 66L30 74L40 58V98H80V58L90 74L102 66L84 40H36Z" fill="#38bdf8" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M60 40V98" stroke="#0369a1" stroke-width="3.5"/>
+                        <circle cx="53" cy="56" r="3" fill="#fde047"/>
+                        <circle cx="53" cy="72" r="3" fill="#fde047"/>
+                    </svg>`,
+                    // (3) 從草叢後方探頭偷笑的偵探小臉
+                    `<svg class="w-36 h-36 svg-float-3" viewBox="0 0 120 120" fill="none">
+                        <!-- 偵探小臉 -->
+                        <circle cx="60" cy="54" r="28" fill="#fed7aa" stroke="#9a3412" stroke-width="4"/>
+                        <!-- 偵探帽 -->
+                        <path d="M26 42H94" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M36 42C36 26 84 26 84 42H36Z" fill="#b45309" stroke="#78350f" stroke-width="3.5"/>
+                        <circle cx="50" cy="54" r="3.5" fill="#1e293b"/>
+                        <circle cx="70" cy="54" r="3.5" fill="#1e293b"/>
+                        <path d="M53 63C57 67 63 67 67 63" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+                        <!-- 前方綠色草叢 -->
+                        <path d="M16 96C16 78 32 72 44 82C50 70 70 70 76 82C88 72 104 78 104 96H16Z" fill="#4ade80" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+                    </svg>`
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           3. 狀態管理：簡報投影片與紅藍小組分數
+           ========================================================================== */
+// ... existing code ... -->
+            // 避免連續兩次抽到同一題
+            let candidates = IDIOMS_DATA.filter(item => item.idiom !== pkCurrentQuestion[team]?.idiom);
+            if (candidates.length === 0) candidates = IDIOMS_DATA;
+            const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+            pkCurrentQuestion[team] = chosen;
+
+            // 顯示精簡版情境題目 (確保字體 >= 38px 不溢出)
+            document.getElementById(`pk-question-${team}`).textContent = chosen.pkHint;
+
+            // 準備 4 個選項 (1 正確 + 3 干擾)
+            let options = [chosen.idiom];
+            const allIdioms = IDIOMS_DATA.map(d => d.idiom);
+// ... existing code ... -->
