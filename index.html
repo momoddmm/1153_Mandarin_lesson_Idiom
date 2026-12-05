@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>國語猜成語＋PK</title>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@600;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFBEF;--card:#fff;--ink:#3B3355;--soft:#6F6789;--grid:#EFE6CF;--red:#FF7A7A;--blue:#54A8F5;--sun:#FFD23F;
+--fd:"Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;--fb:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+--w1:28px 10px 24px 12px/12px 26px 10px 24px;--w2:12px 26px 10px 28px/26px 10px 24px 12px;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#241F36;--card:#352E4F;--ink:#F4EEFF;--soft:#C9BFE6;--grid:#2F2945;color-scheme:dark}}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:18px/1.7 var(--fb);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+:focus-visible{outline:3px dashed #54A8F5;outline-offset:4px}
+header{padding:34px 0 8px;text-align:center}
+header svg{width:170px;height:84px}
+h1{font:800 clamp(34px,9vw,56px)/1.25 var(--fd);margin:4px 0 0;color:var(--red);text-shadow:3px 3px 0 var(--ink)}
+h1 b{color:var(--blue)}
+header p{color:var(--soft);margin:8px 0 0}
+h2.sec{font:800 24px var(--fd);margin:34px 0 12px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{display:block;position:relative;color:#3B3355;text-decoration:none;background:var(--bg);border:3px solid var(--ink);border-radius:var(--w1);padding:18px 20px;box-shadow:0 6px 0 var(--ink);transition:transform .15s}
+a.card[href]:hover,a.card[href]:focus-visible{transform:translateY(-4px) rotate(-1deg)}
+a.card[href]:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.card:not([href]){opacity:.62;border-style:dashed;box-shadow:none}
+.no{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 8px;border:3px solid #3B3355;border-radius:var(--w2);background:var(--sun);font:800 22px var(--fd)}
+.card h3{font:800 22px/1.4 var(--fd);margin:8px 0 2px}
+.card p{margin:0 0 8px;font-size:16px}
+.st{display:inline-block;font-weight:700;font-size:15px;border:2.5px solid #3B3355;border-radius:99px;padding:0 14px;background:#fff}
+.tip{background:var(--card);border:3px dashed var(--ink);border-radius:var(--w2);padding:12px 16px;margin-top:26px;font-size:16px;color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:15px;padding-top:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg viewBox="0 0 170 84" role="img" aria-label="兩個對話框：猜與成語">
+<g stroke="#3B3355" stroke-width="3" stroke-linejoin="round"><path d="M8 8H78a8 8 0 0 1 8 8V50a8 8 0 0 1-8 8H40L24 74V58H8a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z" fill="#FF7A7A" transform="translate(2 0)"/><path d="M92 18H162a8 8 0 0 1 8 8V58a8 8 0 0 1-8 8H146V80L130 66H92a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8Z" fill="#54A8F5" transform="translate(-4 0)"/></g>
+<text x="44" y="42" font-size="30" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">猜</text><text x="124" y="50" font-size="24" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">成語</text>
+</svg>
+<h1>國語猜成語<b>＋</b>PK</h1>
+<p>第七課到第十二課，選一課開始挑戰！</p>
+</header>
+
+<h2 class="sec">選擇課次</h2>
+<main class="grid" id="grid">
+<!-- 每一課：data-folder 是資料夾名稱，上傳後頁面會自動變成可點。要改標題只要改 h3 和 p 的文字。 -->
+<a class="card" data-folder="lesson7" style="--bg:#FFF4C2"><span class="no">7</span><h3>第七課</h3><p>課名待補</p><span class="st">檢查中…</span></a>
+<a class="card" data-folder="lesson8" style="--bg:#D8F5E6"><span class="no">8</span><h3>第八課</h3><p>課名待補</p><span class="st">檢查中…</span></a>
+<a class="card" data-folder="lesson9" style="--bg:#DDEEFF"><span class="no">9</span><h3>第九課</h3><p>課名待補</p><span class="st">檢查中…</span></a>
+<a class="card" data-folder="lesson10" style="--bg:#EEE6FF"><span class="no">10</span><h3>第十課　鞦韆上的婚禮</h3><p>認識魯凱族婚禮、生字詞和小測驗</p><span class="st">檢查中…</span></a>
+<a class="card" data-folder="lesson11" style="--bg:#FFE9D4"><span class="no">11</span><h3>第十一課</h3><p>課名待補</p><span class="st">檢查中…</span></a>
+<a class="card" data-folder="lesson12" style="--bg:#FFE3E3"><span class="no">12</span><h3>第十二課</h3><p>課名待補</p><span class="st">檢查中…</span></a>
+</main>
+<p class="tip">灰色虛線的卡片，表示那一課還沒上傳。上傳到對應的資料夾（例如 lesson7）後，重新整理就會自動變成可以點的卡片。</p>
+<footer>國語課互動學習 ・ 持續新增中</footer>
+</div>
+<script>
+(function(){
+document.querySelectorAll('.card[data-folder]').forEach(function(c){
+var f=c.dataset.folder,st=c.querySelector('.st');
+function no(){c.removeAttribute('href');c.setAttribute('aria-disabled','true');st.textContent='尚未上傳'}
+try{fetch(f+'/index.html',{method:'HEAD'}).then(function(r){
+if(r.ok){c.href=f+'/';c.removeAttribute('aria-disabled');st.textContent='開始挑戰 ▶'}else no()}).catch(no)}catch(e){no()}
+});
+})();
+</script>
+</body>
+</html>
